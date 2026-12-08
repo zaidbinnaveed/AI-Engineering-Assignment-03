@@ -1,6 +1,6 @@
 # The Wandering Kettle
 
-A local question-answering assistant for a fictional café. It searches the café's menu, FAQ, operating hours, dietary guide and other references. This project implements Parts A–D of AI Engineering Assignment 03.
+A local question-answering assistant for a fictional café. It searches the café's menu, FAQ, operating hours, dietary guide and other references.
 
 [Assignment report](docs/assignment-report.pdf) · [Live screen recording](docs/demo.mp4) · [Terminal evidence](evidence/)
 
