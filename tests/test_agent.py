@@ -1,12 +1,12 @@
 """Check the agent state machine with scripted model decisions and real MCP."""
 
 import json
+from pathlib import Path
 import unittest
 
 from kettle.__main__ import CHALLENGE
-from kettle.assistant import SAFE_STOP, UNSPECIFIED, answer, grounded_quote, trace
+from kettle.assistant import SAFE_STOP, UNSPECIFIED, answer, focused_evidence, grounded_quote, trace
 from kettle.protocol import session
-from kettle.visit import REFERENCES, grounded_visit
 
 
 def action(name, arguments):
@@ -26,6 +26,16 @@ class ScriptedModel:
 
 
 class AgentTests(unittest.IsolatedAsyncioTestCase):
+    def test_challenge_evidence_preserves_animal_policy_scope(self):
+        faq = Path(__file__).resolve().parents[1] / "data" / "documents" / "faq.txt"
+        observation = {"source": faq.name, "text": faq.read_text(encoding="utf-8")}
+        context = focused_evidence(CHALLENGE, [
+            {"role": "tool", "content": json.dumps(observation)},
+        ])
+        self.assertIn("does not specify a pet-cat policy", context)
+        self.assertIn("Dogs are welcome on the small terrace", context)
+        self.assertNotIn("Cats are welcome", context)
+
     def test_quote_must_match_retrieved_source(self):
         passages = [{"source": "faq.txt", "text": "Dogs are welcome on the terrace."}]
         invented = '{"source":"faq.txt","quote":"Cats are welcome on the terrace."}'
@@ -47,12 +57,11 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         )
         async with session(preload=False) as (client, _):
             print("\nScripted decisions with real MCP observations. Question:", CHALLENGE)
-            response = await answer(client, model, CHALLENGE, 7,
-                                    required_sources=REFERENCES, finalizer=grounded_visit,
-                                    emit=trace)
-            self.assertIn("Pet-cat access is unconfirmed.", response)
-            self.assertIn("cannot describe any item as free from traces", response)
-            self.assertIn("$6.20", response)
+            response = await answer(client, model, CHALLENGE, 7, emit=trace)
+            self.assertEqual(response, final)
+            for available in model.tools:
+                self.assertEqual({tool["function"]["name"] for tool in available},
+                                 {"search", "get_document", "list_documents"})
         for index, filename in enumerate(("faq.txt", "menu_food.txt", "allergens.txt"), 1):
             observation = next(message for message in reversed(model.history[index])
                                if message["role"] == "tool")

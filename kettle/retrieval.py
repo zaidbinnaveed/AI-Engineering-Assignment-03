@@ -77,9 +77,14 @@ class Corpus:
         if type(top_k) is not int or not 1 <= top_k <= 10:
             raise ValueError("top_k must be an integer from 1 to 10")
         collection = self.sections if by_section else self.whole
+        scope = {}
+        if by_section and re.search(r"\b(?:street address|address|located)\b", query, re.IGNORECASE):
+            location = {"section": "WHERE WE ARE"}
+            if collection.get(where=location, include=[])["ids"]:
+                scope["where"] = location
         vector = self._embed([QUERY_PREFIX + query])
         result = collection.query(query_embeddings=vector,
-                                  n_results=min(top_k, collection.count()))
+                                  n_results=min(top_k, collection.count()), **scope)
         return [
             dict(meta, text=content, distance=round(distance, 4))
             for meta, content, distance in zip(

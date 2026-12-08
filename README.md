@@ -2,7 +2,7 @@
 
 A local question-answering assistant for a fictional café. It searches the café's menu, FAQ, operating hours, dietary guide and other references. This project implements Parts A–D of AI Engineering Assignment 03.
 
-[Assignment report](docs/assignment-report.pdf) · [Narrated demo](docs/demo.mp4) · [Terminal evidence](evidence/)
+[Assignment report](docs/assignment-report.pdf) · [Live screen recording](docs/demo.mp4) · [Terminal evidence](evidence/)
 
 | Part | Command | What it shows |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Set `OLLAMA_MODEL` to use another tool-capable Ollama model. A local llama.cpp s
 - **One-shot RAG.** The model provides search arguments. Python executes one MCP call, then asks the model for a verbatim answer and source. Python verifies that the quote appears in the named passage before displaying it.
 - **ReAct.** The Python loop keeps action and observation messages, validates each call, feeds tool errors back to the model and runs until the model answers or the iteration budget expires. The trace displays observable tool decisions and results.
 
-Running `agent` without a question loads the assignment's original challenge. The model chooses the order of the three full references, and the application presents an extractive answer after the model ends tool use. This keeps the cat policy and allergy wording tied to the retrieved sources. Supplying a question runs the general agent with all three tools available.
+Running `agent` without a question supplies the assignment's original challenge to the same loop as a custom question. The model can choose further retrieval or a final answer on every turn. Python executes the tools and checks citations against retrieved sources. The llama.cpp adapter offers filename choices discovered through MCP and suggests files based on the question. When the model chooses to finish, it selects excerpts for its final answer from the observed evidence. Python displays those selections with their sources.
 
 ## Verification
 

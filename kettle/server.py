@@ -6,7 +6,7 @@ from typing import Annotated
 from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 
-from .retrieval import Corpus
+from .retrieval import Corpus, DOCUMENTS
 
 server = FastMCP("wandering-kettle")
 
@@ -32,7 +32,7 @@ def list_documents() -> list[str]:
 
 
 @server.tool()
-def get_document(name: str) -> dict[str, str]:
+def get_document(name: Annotated[str, Field(examples=sorted(path.name for path in DOCUMENTS.glob("*.txt")))]) -> dict[str, str]:
     """Read the complete reference by exact filename, e.g. faq.txt for animal policy."""
     try:
         return {"source": name, "text": corpus().documents[name]}

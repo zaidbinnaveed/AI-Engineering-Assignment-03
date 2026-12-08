@@ -69,12 +69,8 @@ def main():
         asyncio.run(run_questions(questions, one_shot=True, max_steps=2))
     else:
         from .assistant import run_questions
-        from .visit import REFERENCES, grounded_visit
-
         asyncio.run(run_questions(
             [args.question or CHALLENGE], max_steps=args.max_steps,
-            required_sources=REFERENCES if args.question is None else (),
-            finalizer=grounded_visit if args.question is None else None,
         ))
 
 
