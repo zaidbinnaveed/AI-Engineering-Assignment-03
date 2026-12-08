@@ -1,0 +1,28 @@
+=== Indexing ===
+Documents: E:\wk-env\upstream\data\documents
+ChromaDB:  E:\wk-env\upstream\chroma_db
+
+[1] Reading the text files
+  read: allergens.txt (1618 chars)
+  read: faq.txt (1642 chars)
+  read: hours_access.txt (1277 chars)
+  read: menu_drinks.txt (1397 chars)
+  read: menu_food.txt (1199 chars)
+  read: staff_handbook.txt (1693 chars)
+  read: story.txt (1545 chars)
+  -> 7 files read
+
+[2] Opening ChromaDB
+  created collection 'documents'
+  embedding model: BAAI/bge-small-en-v1.5
+
+[3] Indexing
+  allergens.txt: 1618 chars
+  faq.txt: 1642 chars
+  hours_access.txt: 1277 chars
+  menu_drinks.txt: 1397 chars
+  menu_food.txt: 1199 chars
+  staff_handbook.txt: 1693 chars
+  story.txt: 1545 chars
+
+=== Done: 7 documents indexed ===

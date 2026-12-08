@@ -1,0 +1,11 @@
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Can I bring my dog to the cafe?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    the LLM answered without the tool:
+    Yes, you can bring your dog to the cafe. The dog can be brought in with you, or you can bring your dog with you.

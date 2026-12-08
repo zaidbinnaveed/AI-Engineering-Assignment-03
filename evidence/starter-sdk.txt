@@ -1,0 +1,20 @@
+========================================================================
+Step 3: The same four exchanges, with the SDK
+========================================================================
+
+[1] session.initialize()
+    server   : rag-search-server
+    version  : 2025-11-25
+
+[2] session.list_tools()
+    name     : search
+    arguments: ['query', 'top_k']
+    required : ['query']
+    name     : list_documents
+    arguments: []
+    required : []
+    name     : get_document
+    arguments: ['name']
+    required : ['name']
+
+[3] session.call_tool()

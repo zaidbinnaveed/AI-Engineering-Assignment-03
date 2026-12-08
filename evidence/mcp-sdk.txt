@@ -1,0 +1,11 @@
+Initialized wandering-kettle, MCP 2025-11-25
+Tools: search, list_documents, get_document
+tools/call {"name": "search", "arguments": {"query": "Are dogs permitted on the terrace?", "top_k": 1}}
+[
+  {
+    "section": "ANIMALS",
+    "source": "faq.txt",
+    "text": "ANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere.",
+    "distance": 0.2141
+  }
+]

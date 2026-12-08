@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.gguf
+/assignment-03 (1).pdf
