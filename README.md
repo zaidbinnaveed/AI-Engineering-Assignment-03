@@ -1,6 +1,8 @@
 # The Wandering Kettle
 
-A local question-answering assistant for a fictional café. It searches the café's menu, FAQ, operating hours, dietary guide and other references.
+What should a café assistant say when the menu leaves out a detail? The Wandering Kettle uses a fictional café’s menu, FAQ, hours and dietary guide to explore when an answer has enough support.
+
+Start with **retrieve** to inspect the ranked passages. Then run **rag-demo** to see how the assistant handles a missing fact. The [assistant](kettle/assistant.py) and [protocol implementation](kettle/protocol.py) show how answers and tool calls fit together.
 
 [Assignment report](docs/assignment-report.pdf) · [Live screen recording](docs/demo.mp4) · [Terminal evidence](evidence/)
 
